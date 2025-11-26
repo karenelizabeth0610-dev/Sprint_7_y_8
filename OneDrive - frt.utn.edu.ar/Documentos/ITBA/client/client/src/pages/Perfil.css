@@ -1,0 +1,117 @@
+.perfil-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.perfil-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(160, 82, 45, 0.1);
+}
+
+.perfil-card h1 {
+  font-family: var(--font-secondary);
+  color: var(--siena-tostado);
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.perfil-card h2 {
+  font-family: var(--font-secondary);
+  color: var(--siena-tostado);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(160, 82, 45, 0.2);
+}
+
+.perfil-info {
+  background: var(--alabastro-calido);
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  border: 1px solid rgba(160, 82, 45, 0.1);
+}
+
+.perfil-info p {
+  margin: 0.5rem 0;
+  font-family: var(--font-primary);
+  color: #666;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.perfil-info p strong {
+  color: var(--siena-tostado);
+  font-weight: 500;
+}
+
+.perfil-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.btn-actualizar {
+  background: var(--gradient-primary);
+  color: white;
+  padding: 1.125rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-actualizar:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-actualizar:disabled {
+  background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mensaje {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  font-family: var(--font-primary);
+  font-weight: 500;
+}
+
+.mensaje.success {
+  background: rgba(135, 169, 107, 0.1);
+  color: var(--verde-salvia);
+  border-left: 4px solid var(--verde-salvia);
+}
+
+.mensaje.error {
+  background: rgba(196, 122, 109, 0.1);
+  color: var(--rosa-polvoriento);
+  border-left: 4px solid var(--rosa-polvoriento);
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
