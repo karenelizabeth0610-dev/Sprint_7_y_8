@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowLeft, Trash2 } from 'lucide-react'
+import { ArrowLeft, Trash2, ShoppingCart } from 'lucide-react'
 import axios from 'axios'
 import { API_ENDPOINTS } from '../config/api'
+import useCarrito from '../hooks/useCarrito'
 import './ProductoDetalle.css'
 
 function ProductoDetalle() {
@@ -12,6 +13,9 @@ function ProductoDetalle() {
   const [producto, setProducto] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [cantidad, setCantidad] = useState(1)
+  const [agregado, setAgregado] = useState(false)
+  const { agregarAlCarrito } = useCarrito()
 
   useEffect(() => {
     const fetchProducto = async () => {
@@ -254,6 +258,40 @@ function ProductoDetalle() {
                 </motion.div>
               )}
 
+              {/* Control de cantidad */}
+              <motion.div 
+                className="detalle-cantidad"
+                initial={{ y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.6, duration: 0.6 }}
+              >
+                <label>Cantidad:</label>
+                <div className="cantidad-control">
+                  <motion.button 
+                    onClick={() => setCantidad(Math.max(1, cantidad - 1))}
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    disabled={cantidad <= 1}
+                  >
+                    −
+                  </motion.button>
+                  <span>{cantidad}</span>
+                  <motion.button 
+                    onClick={() => setCantidad(cantidad + 1)}
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    disabled={producto.stock && cantidad >= producto.stock}
+                  >
+                    +
+                  </motion.button>
+                </div>
+                {producto.stock && (
+                  <span className="stock-disponible">
+                    {producto.stock} disponibles
+                  </span>
+                )}
+              </motion.div>
+
               <motion.div 
                 className="detalle-actions"
                 initial={{ y: 30, opacity: 0 }}
@@ -264,8 +302,14 @@ function ProductoDetalle() {
                   className="btn btn-primary"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    agregarAlCarrito(producto, cantidad);
+                    setAgregado(true);
+                    setTimeout(() => setAgregado(false), 2000);
+                  }}
                 >
-                  Consultar Disponibilidad
+                  <ShoppingCart size={18} />
+                  {agregado ? '¡Agregado!' : 'Agregar al Carrito'}
                 </motion.button>
                 <motion.button 
                   onClick={handleDelete} 
@@ -278,6 +322,17 @@ function ProductoDetalle() {
                   Eliminar
                 </motion.button>
               </motion.div>
+
+              {agregado && (
+                <motion.div 
+                  className="mensaje-agregado"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                >
+                  ✅ Producto agregado al carrito
+                </motion.div>
+              )}
             </motion.div>
           </motion.div>
         </div>

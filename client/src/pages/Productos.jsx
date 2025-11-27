@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ShoppingCart } from 'lucide-react'
 import axios from 'axios'
 import { API_ENDPOINTS } from '../config/api'
+import useCarrito from '../hooks/useCarrito'
 import './Productos.css'
 
 function Productos() {
+  const { agregarAlCarrito } = useCarrito()
+  const [productoAgregado, setProductoAgregado] = useState(null)
   const [productos, setProductos] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -166,43 +170,69 @@ function Productos() {
                 variants={cardVariants}
                 whileHover="hover"
                 layout
+                className="producto-card-wrapper"
               >
-                <Link to={`/productos/${producto.slug || producto._id}`} className="producto-card">
-                  <motion.div 
-                    className="producto-image"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <img src={producto.imagenUrl} alt={producto.nombre} />
-                    <motion.div
-                      className="image-overlay"
-                      initial={{ opacity: 0 }}
-                      whileHover={{ opacity: 1 }}
+                <div className="producto-card">
+                  <Link to={`/productos/${producto.slug || producto._id}`} className="producto-link">
+                    <motion.div 
+                      className="producto-image"
+                      whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.3 }}
-                    />
-                  </motion.div>
+                    >
+                      <img src={producto.imagenUrl} alt={producto.nombre} />
+                      <motion.div
+                        className="image-overlay"
+                        initial={{ opacity: 0 }}
+                        whileHover={{ opacity: 1 }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    </motion.div>
+                    <motion.div 
+                      className="producto-info"
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{ delay: index * 0.1 + 0.5 }}
+                    >
+                      <h3>{producto.nombre}</h3>
+                      <motion.p 
+                        className="producto-precio"
+                        whileHover={{ scale: 1.05, color: "#D4A437" }}
+                      >
+                        ${producto.precio.toLocaleString()}
+                      </motion.p>
+                    </motion.div>
+                  </Link>
                   <motion.div 
-                    className="producto-info"
+                    className="producto-actions"
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: index * 0.1 + 0.5 }}
+                    transition={{ delay: index * 0.1 + 0.6 }}
                   >
-                    <h3>{producto.nombre}</h3>
-                    <motion.p 
-                      className="producto-precio"
-                      whileHover={{ scale: 1.05, color: "#D4A437" }}
-                    >
-                      ${producto.precio.toLocaleString()}
-                    </motion.p>
                     <motion.button 
-                      className="btn btn-outline"
+                      className="btn btn-primary btn-agregar-carrito"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        agregarAlCarrito(producto, 1);
+                        setProductoAgregado(producto._id);
+                        setTimeout(() => setProductoAgregado(null), 2000);
+                      }}
                     >
-                      Ver Detalles
+                      <ShoppingCart size={18} />
+                      {productoAgregado === producto._id ? '¡Agregado!' : 'Agregar al Carrito'}
                     </motion.button>
+                    <Link to={`/productos/${producto.slug || producto._id}`}>
+                      <motion.button 
+                        className="btn btn-outline"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        Ver Detalles
+                      </motion.button>
+                    </Link>
                   </motion.div>
-                </Link>
+                </div>
               </motion.div>
             ))}
           </AnimatePresence>

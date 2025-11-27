@@ -24,6 +24,10 @@
   gap: 2.5rem;
 }
 
+.producto-card-wrapper {
+  position: relative;
+}
+
 .producto-card {
   background: transparent;
   border-radius: 20px;
@@ -32,24 +36,29 @@
     0 10px 40px rgba(160, 82, 45, 0.15),
     0 4px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  text-decoration: none;
   color: inherit;
   position: relative;
   display: flex;
   flex-direction: column;
 }
 
+.producto-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 
-
-.producto-card:hover {
+.producto-card-wrapper:hover .producto-card {
   transform: translateY(-8px);
 }
 
-.producto-card:hover .producto-image {
+.producto-card-wrapper:hover .producto-image {
   box-shadow: 0 8px 30px rgba(160, 82, 45, 0.15);
 }
 
-.producto-card:hover .producto-info {
+.producto-card-wrapper:hover .producto-info {
   box-shadow: 0 8px 30px rgba(160, 82, 45, 0.12);
   background: linear-gradient(135deg, #ffffff 0%, #fefcf8 100%);
 }
@@ -88,7 +97,7 @@
   z-index: 2;
 }
 
-.producto-card:hover .producto-image img {
+.producto-card-wrapper:hover .producto-image img {
   transform: scale(1.08);
 }
 
@@ -109,17 +118,16 @@
   z-index: 3;
 }
 
-.producto-card:hover .image-overlay {
+.producto-card-wrapper:hover .image-overlay {
   opacity: 1;
 }
 
 .producto-info {
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1.5rem 1rem;
   position: relative;
   z-index: 2;
   background: #ffffff;
   border-top: 1px solid rgba(160, 82, 45, 0.08);
-  border-radius: 0 0 20px 20px;
   box-shadow: 0 4px 20px rgba(160, 82, 45, 0.08);
 }
 
@@ -132,7 +140,7 @@
   transition: color 0.3s ease;
 }
 
-.producto-card:hover .producto-info h3 {
+.producto-card-wrapper:hover .producto-info h3 {
   color: #8B4513;
 }
 
@@ -140,7 +148,7 @@
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--vara-de-oro);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.5rem;
   position: relative;
 }
 
@@ -155,25 +163,40 @@
   transition: width 0.3s ease;
 }
 
-.producto-card:hover .producto-precio::before {
+.producto-card-wrapper:hover .producto-precio::before {
   width: 60px;
 }
 
-.producto-info .btn {
+.producto-actions {
+  padding: 0 1.5rem 1.5rem;
+  background: #ffffff;
+  border-radius: 0 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.producto-actions .btn {
   width: 100%;
   justify-content: center;
-  background: linear-gradient(135deg, var(--verde-salvia), #7a9c5f);
-  border: none;
-  color: white;
   font-weight: 500;
   padding: 0.875rem 1.5rem;
   border-radius: 12px;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.producto-info .btn::before {
+.btn-agregar-carrito {
+  background: linear-gradient(135deg, var(--verde-salvia), #7a9c5f);
+  border: none;
+  color: white;
+}
+
+.btn-agregar-carrito::before {
   content: '';
   position: absolute;
   top: 0;
@@ -184,14 +207,27 @@
   transition: left 0.5s ease;
 }
 
-.producto-card:hover .producto-info .btn::before {
+.producto-card-wrapper:hover .btn-agregar-carrito::before {
   left: 100%;
 }
 
-.producto-info .btn:hover {
+.btn-agregar-carrito:hover {
   background: linear-gradient(135deg, #7a9c5f, var(--verde-salvia));
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(135, 169, 107, 0.3);
+}
+
+.producto-actions .btn-outline {
+  background: transparent;
+  border: 2px solid var(--verde-salvia);
+  color: var(--verde-salvia);
+}
+
+.producto-actions .btn-outline:hover {
+  background: var(--verde-salvia);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(135, 169, 107, 0.2);
 }
 
 .loading, .error {
@@ -208,10 +244,6 @@
 }
 
 /* Efectos adicionales */
-.producto-card {
-  position: relative;
-}
-
 .producto-card::after {
   content: '';
   position: absolute;
@@ -227,7 +259,7 @@
   z-index: 10;
 }
 
-.producto-card:hover::after {
+.producto-card-wrapper:hover .producto-card::after {
   opacity: 1;
   transform: scale(1);
 }
@@ -250,7 +282,7 @@
   transition: all 0.3s ease;
 }
 
-.producto-card:hover .producto-image::after {
+.producto-card-wrapper:hover .producto-image::after {
   opacity: 1;
   transform: translateY(0);
 }

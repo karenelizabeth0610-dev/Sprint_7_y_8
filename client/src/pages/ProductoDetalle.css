@@ -301,3 +301,129 @@
     font-size: 0.9rem;
   }
 }
+/* C
+ontrol de cantidad */
+.detalle-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--alabastro-calido);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(160, 82, 45, 0.1);
+}
+
+.detalle-cantidad label {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  color: var(--siena-tostado);
+  font-size: 1rem;
+}
+
+.detalle-cantidad .cantidad-control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.detalle-cantidad .cantidad-control button {
+  background: var(--verde-salvia);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.detalle-cantidad .cantidad-control button:hover:not(:disabled) {
+  background: var(--siena-tostado);
+  box-shadow: var(--shadow-md);
+}
+
+.detalle-cantidad .cantidad-control button:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.detalle-cantidad .cantidad-control span {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--siena-tostado);
+  min-width: 50px;
+  text-align: center;
+}
+
+.detalle-cantidad .stock-disponible {
+  font-family: var(--font-primary);
+  color: var(--verde-salvia);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Mensaje de agregado */
+.mensaje-agregado {
+  background: rgba(135, 169, 107, 0.15);
+  color: var(--verde-salvia);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  margin-top: 1rem;
+  border: 2px solid var(--verde-salvia);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Actualizar botones de acción */
+.detalle-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.detalle-actions .btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.detalle-actions .btn-primary {
+  background: var(--gradient-secondary);
+}
+
+.detalle-actions .btn-danger {
+  background: linear-gradient(135deg, var(--rosa-polvoriento), #B06559);
+  flex: 0 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .detalle-cantidad {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .detalle-actions {
+    flex-direction: column;
+  }
+  
+  .detalle-actions .btn {
+    width: 100%;
+  }
+}

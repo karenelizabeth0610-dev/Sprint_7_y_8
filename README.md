@@ -1,73 +1,134 @@
 # 🪑 Mueblería Hermanos Jota - E-commerce Full Stack
 
-E-commerce completo desarrollado con el stack MERN (MongoDB, Express, React, Node.js) para la venta de muebles. Incluye sistema de autenticación, gestión de carrito de compras, procesamiento de pedidos y panel de administración.
+E-commerce completo de muebles sustentables desarrollado con el stack MERN (MongoDB, Express, React, Node.js). Proyecto final del bootcamp NEXUS con autenticación JWT, carrito de compras y sistema de pedidos.
 
-## 🚀 Demo en Vivo
+## 🌐 Enlaces de Despliegue
 
-- **Frontend**: https://kioskito.click/MuebleriaJota
-- **Backend API**: [Desplegado en Render]
+- **Frontend:** [https://kioskito.click/MuebleriaJota](https://kioskito.click/MuebleriaJota)
+- **Backend API:** [https://muebleria-jota-odv6.onrender.com](https://muebleria-jota-odv6.onrender.com)
+- **Base de Datos:** MongoDB Atlas
 
 ## ✨ Características Principales
 
-### Autenticación y Seguridad
-- ✅ Registro e inicio de sesión de usuarios
-- ✅ Contraseñas hasheadas con bcrypt
-- ✅ Autenticación con JSON Web Tokens (JWT)
-- ✅ Rutas protegidas en frontend y backend
-- ✅ Persistencia de sesión
+### 🔐 Autenticación y Seguridad
+- Sistema completo de registro y login
+- Contraseñas hasheadas con bcrypt (10 salt rounds)
+- Autenticación con JSON Web Tokens (JWT)
+- Rutas protegidas en frontend y backend
+- Persistencia de sesión con localStorage
+- Middleware de autorización
 
-### Gestión de Productos
-- ✅ Catálogo completo de productos
-- ✅ Detalles de productos con especificaciones
-- ✅ Búsqueda y filtrado
-- ✅ Panel de administración para crear productos
+### 🛒 Carrito de Compras
+- Gestión de estado global con Context API
+- Agregar productos desde catálogo o detalle
+- Control de cantidad y stock
+- Persistencia en localStorage
+- Cálculo automático de totales
+- Badge con contador en el header
 
-### Carrito de Compras
-- ✅ Agregar/eliminar productos
-- ✅ Actualizar cantidades
-- ✅ Persistencia en localStorage
-- ✅ Gestión de estado global con Context API
+### 📦 Sistema de Pedidos
+- Creación de pedidos protegida (requiere login)
+- Asociación automática con usuario autenticado
+- Historial completo de pedidos
+- Estados de seguimiento (pendiente, procesando, enviado, entregado, cancelado)
+- Visualización detallada de cada pedido
 
-### Sistema de Pedidos
-- ✅ Creación de pedidos autenticados
-- ✅ Historial de pedidos del usuario
-- ✅ Estados de pedido (pendiente, procesando, enviado, entregado)
-- ✅ Asociación de pedidos con usuarios
+### 👤 Gestión de Usuario
+- Perfil de usuario editable
+- Dirección de envío
+- Visualización de pedidos históricos
+- Logout con limpieza de sesión
 
-### Perfil de Usuario
-- ✅ Visualización y edición de datos personales
-- ✅ Gestión de dirección de envío
-- ✅ Historial de compras
+### 🎨 Interfaz de Usuario
+- Diseño responsive (mobile-first)
+- Animaciones con Framer Motion
+- Paleta de colores tierra/natural
+- UI condicional según estado de autenticación
+- Feedback visual en todas las acciones
+- Iconos con Lucide React
 
 ## 🛠️ Tecnologías Utilizadas
 
+### Frontend
+- **React 18** - Biblioteca de UI
+- **Vite** - Build tool y dev server
+- **React Router DOM** - Navegación
+- **Axios** - Cliente HTTP
+- **Framer Motion** - Animaciones
+- **Lucide React** - Iconos
+- **Context API** - Gestión de estado global
+
 ### Backend
-- **Node.js** - Entorno de ejecución
+- **Node.js** - Runtime de JavaScript
 - **Express** - Framework web
 - **MongoDB** - Base de datos NoSQL
 - **Mongoose** - ODM para MongoDB
 - **bcryptjs** - Hash de contraseñas
 - **jsonwebtoken** - Autenticación JWT
+- **cors** - Configuración de CORS
 - **dotenv** - Variables de entorno
-- **cors** - Manejo de CORS
 
-### Frontend
-- **React** - Librería UI
-- **React Router** - Navegación
-- **Context API** - Gestión de estado global
-- **Axios** - Cliente HTTP
-- **Framer Motion** - Animaciones
-- **Lucide React** - Iconos
-- **Vite** - Build tool
+### Despliegue
+- **Frontend:** Hostinger
+- **Backend:** Render
+- **Base de Datos:** MongoDB Atlas
 
-## 📦 Instalación y Configuración
+## 📁 Estructura del Proyecto
+
+```
+muebleria-jota/
+├── backend/
+│   ├── models/
+│   │   ├── User.js          # Modelo de usuario con bcrypt
+│   │   ├── Order.js         # Modelo de pedidos
+│   │   └── Product.js       # Modelo de productos
+│   ├── routes/
+│   │   ├── authRoutes.js    # Rutas de autenticación
+│   │   ├── orderRoutes.js   # Rutas de pedidos
+│   │   └── productRoutes.js # Rutas de productos
+│   ├── middleware/
+│   │   └── auth.js          # Middleware de autenticación
+│   ├── server.js            # Configuración del servidor
+│   └── .env                 # Variables de entorno
+│
+├── client/
+│   ├── src/
+│   │   ├── context/
+│   │   │   ├── AuthContext.jsx    # Context de autenticación
+│   │   │   └── CarritoContext.jsx # Context del carrito
+│   │   ├── hooks/
+│   │   │   ├── useAuth.js         # Hook de autenticación
+│   │   │   └── useCarrito.js      # Hook del carrito
+│   │   ├── components/
+│   │   │   ├── Header.jsx         # Navegación con UI condicional
+│   │   │   └── ProtectedRoute.jsx # Componente de rutas protegidas
+│   │   ├── pages/
+│   │   │   ├── Home.jsx           # Página de inicio
+│   │   │   ├── Productos.jsx      # Catálogo de productos
+│   │   │   ├── ProductoDetalle.jsx # Detalle del producto
+│   │   │   ├── Carrito.jsx        # Carrito de compras
+│   │   │   ├── Login.jsx          # Inicio de sesión
+│   │   │   ├── Registro.jsx       # Registro de usuario
+│   │   │   ├── Perfil.jsx         # Perfil del usuario (protegida)
+│   │   │   └── MisPedidos.jsx     # Historial de pedidos (protegida)
+│   │   ├── config/
+│   │   │   └── api.js             # Configuración de API
+│   │   ├── App.jsx                # Componente principal
+│   │   └── main.jsx               # Punto de entrada
+│   ├── .env.production            # Variables de entorno de producción
+│   └── .htaccess                  # Configuración para React Router
+│
+└── README.md
+```
+
+## 🚀 Instalación y Configuración
 
 ### Prerrequisitos
 - Node.js (v14 o superior)
-- MongoDB Atlas (cuenta gratuita)
+- MongoDB (local o Atlas)
 - npm o yarn
 
-### 1. Clonar el repositorio
+### 1. Clonar el Repositorio
 ```bash
 git clone https://github.com/tu-usuario/muebleria-jota.git
 cd muebleria-jota
@@ -80,14 +141,15 @@ cd backend
 npm install
 ```
 
-Crear archivo `.env` en la carpeta backend:
+Crear archivo `.env` en la carpeta `backend`:
 ```env
-MONGODB_URI=tu_uri_de_mongodb_atlas
-PORT=5000
+MONGODB_URI=tu_uri_de_mongodb
 JWT_SECRET=tu_secreto_jwt_super_seguro
+PORT=5000
+NODE_ENV=development
 ```
 
-Iniciar servidor de desarrollo:
+Iniciar servidor:
 ```bash
 npm run dev
 ```
@@ -99,7 +161,7 @@ cd client
 npm install
 ```
 
-Crear archivo `.env` en la carpeta client:
+Crear archivo `.env` en la carpeta `client`:
 ```env
 VITE_API_URL=http://localhost:5000
 ```
@@ -111,98 +173,13 @@ npm run dev
 
 La aplicación estará disponible en `http://localhost:5173`
 
-## 🌐 Despliegue
-
-### Backend en Render
-
-1. Crear cuenta en [Render](https://render.com)
-2. Crear nuevo Web Service
-3. Conectar repositorio de GitHub
-4. Configurar:
-   - **Build Command**: `cd backend && npm install`
-   - **Start Command**: `cd backend && npm start`
-   - **Root Directory**: `/`
-5. Agregar variables de entorno:
-   - `MONGODB_URI`
-   - `JWT_SECRET`
-   - `PORT` (Render lo asigna automáticamente)
-
-### Frontend en Hostinger
-
-1. Generar build de producción:
-   ```bash
-   cd client
-   npm run build
-   ```
-2. Subir archivos de `client/dist/` a Hostinger
-3. Ubicación: `public_html/MuebleriaJota/`
-4. Crear archivo `.htaccess` para React Router
-5. Ver `HOSTINGER_DEPLOYMENT.md` para detalles completos
-
-### Base de Datos en MongoDB Atlas
-
-1. Crear cuenta en [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-2. Crear cluster gratuito
-3. Configurar acceso de red (permitir acceso desde cualquier IP: 0.0.0.0/0)
-4. Crear usuario de base de datos
-5. Obtener connection string y agregarlo a las variables de entorno
-
-## 📁 Estructura del Proyecto
-
-```
-muebleria-jota/
-├── backend/
-│   ├── config/
-│   │   └── db.js
-│   ├── middleware/
-│   │   └── auth.js
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Product.js
-│   │   └── Order.js
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── productRoutes.js
-│   │   └── orderRoutes.js
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Header.jsx
-│   │   │   └── ProtectedRoute.jsx
-│   │   ├── context/
-│   │   │   ├── AuthContext.jsx
-│   │   │   └── CarritoContext.jsx
-│   │   ├── hooks/
-│   │   │   ├── useAuth.js
-│   │   │   └── useCarrito.js
-│   │   ├── pages/
-│   │   │   ├── Home.jsx
-│   │   │   ├── Productos.jsx
-│   │   │   ├── ProductoDetalle.jsx
-│   │   │   ├── Login.jsx
-│   │   │   ├── Registro.jsx
-│   │   │   ├── Perfil.jsx
-│   │   │   ├── MisPedidos.jsx
-│   │   │   ├── Carrito.jsx
-│   │   │   └── Contacto.jsx
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env.example
-│   ├── package.json
-│   └── vite.config.js
-└── README.md
-```
-
-## 🔐 API Endpoints
+## 📡 API Endpoints
 
 ### Autenticación
 - `POST /api/auth/registro` - Registrar nuevo usuario
 - `POST /api/auth/login` - Iniciar sesión
-- `GET /api/auth/perfil` - Obtener perfil (protegido)
-- `PUT /api/auth/perfil` - Actualizar perfil (protegido)
+- `GET /api/auth/perfil` - Obtener perfil (protegida)
+- `PUT /api/auth/perfil` - Actualizar perfil (protegida)
 
 ### Productos
 - `GET /api/productos` - Obtener todos los productos
@@ -212,64 +189,106 @@ muebleria-jota/
 - `DELETE /api/productos/:id` - Eliminar producto (admin)
 
 ### Pedidos
-- `POST /api/pedidos` - Crear pedido (protegido)
-- `GET /api/pedidos/mis-pedidos` - Obtener pedidos del usuario (protegido)
-- `GET /api/pedidos/:id` - Obtener pedido específico (protegido)
+- `POST /api/pedidos` - Crear pedido (protegida)
+- `GET /api/pedidos/mis-pedidos` - Obtener pedidos del usuario (protegida)
+- `GET /api/pedidos/:id` - Obtener pedido específico (protegida)
 - `GET /api/pedidos` - Obtener todos los pedidos (admin)
 - `PUT /api/pedidos/:id/estado` - Actualizar estado (admin)
-
-## 👥 Roles de Usuario
-
-### Cliente
-- Navegar productos
-- Agregar al carrito
-- Realizar pedidos
-- Ver historial de pedidos
-- Gestionar perfil
-
-### Administrador
-- Todas las funciones de cliente
-- Crear/editar/eliminar productos
-- Ver todos los pedidos
-- Actualizar estado de pedidos
 
 ## 🔒 Seguridad
 
 - Contraseñas hasheadas con bcrypt (10 salt rounds)
 - Tokens JWT con expiración de 30 días
 - Middleware de autenticación en rutas protegidas
-- Validación de datos en backend
-- Variables de entorno para información sensible
-- CORS configurado correctamente
+- Validación de datos en frontend y backend
+- CORS configurado para dominios específicos
+- Variables de entorno para datos sensibles
+- Campo password con `select: false` por defecto
 
-## 🎨 Características de UX/UI
+## 🎨 Paleta de Colores
 
-- Diseño responsive (mobile-first)
-- Animaciones suaves con Framer Motion
-- Feedback visual en todas las acciones
-- Carga optimizada de imágenes
-- Navegación intuitiva
-- Estados de carga y error
+```css
+--siena-tostado: #A0522D    /* Marrón principal */
+--vara-de-oro: #D4A437      /* Dorado */
+--verde-salvia: #87A96B     /* Verde */
+--rosa-polvoriento: #C47A6D /* Rosa */
+--crema: #F5E6D3            /* Crema */
+```
 
-## 📝 Próximas Mejoras
+## 📱 Responsive Design
 
-- [ ] Pasarela de pago (Mercado Pago/Stripe)
-- [ ] Sistema de reviews y calificaciones
-- [ ] Wishlist/Lista de deseos
-- [ ] Notificaciones por email
-- [ ] Chat de soporte
-- [ ] Búsqueda avanzada con filtros
-- [ ] Recomendaciones de productos
-- [ ] Panel de analytics para admin
+La aplicación está optimizada para:
+- 📱 Móviles (320px - 768px)
+- 💻 Tablets (768px - 1024px)
+- 🖥️ Desktop (1024px+)
 
-## 👨‍💻 Autor
+## 🧪 Testing
 
-**Hermanos Jota Team**
+### Flujo de Usuario Completo
+1. Registro de nuevo usuario
+2. Login con credenciales
+3. Navegación con sesión activa
+4. Agregar productos al carrito
+5. Finalizar compra (requiere login)
+6. Ver pedidos en "Mis Pedidos"
+7. Actualizar perfil
+8. Logout
+
+### Pruebas de Seguridad
+- Acceso a rutas protegidas sin login → Redirección
+- Token inválido → Limpieza automática
+- Contraseña incorrecta → Mensaje de error
+- Email duplicado → Validación
+
+## 📝 Variables de Entorno
+
+### Backend (Render)
+```env
+MONGODB_URI=mongodb+srv://...
+JWT_SECRET=tu_secreto_super_seguro
+NODE_ENV=production
+PORT=5000
+```
+
+### Frontend (Hostinger)
+```env
+VITE_API_URL=https://muebleria-jota-odv6.onrender.com
+```
+
+## 🚀 Despliegue
+
+### Backend en Render
+1. Crear cuenta en Render
+2. Conectar repositorio de GitHub
+3. Configurar variables de entorno
+4. Desplegar servicio web
+
+### Frontend en Hostinger
+1. Build de producción: `npm run build`
+2. Subir carpeta `dist` vía FTP
+3. Configurar `.htaccess` para React Router
+4. Verificar URL del backend en `.env.production`
+
+### Base de Datos en MongoDB Atlas
+1. Crear cluster gratuito
+2. Configurar usuario y contraseña
+3. Whitelist de IPs
+4. Obtener URI de conexión
+
+## 👥 Autor
+
+**Proyecto Final - Bootcamp NEXUS**
 
 ## 📄 Licencia
 
-Este proyecto es parte del Sprint 8 del programa NEXUS y está desarrollado con fines educativos.
+Este proyecto es parte de un bootcamp educativo.
+
+## 🙏 Agradecimientos
+
+- NEXUS Bootcamp por la formación
+- Comunidad de desarrolladores
+- Recursos de documentación de MERN stack
 
 ---
 
-⭐ Si te gustó este proyecto, no olvides darle una estrella en GitHub!
+**Desarrollado con ❤️ usando el stack MERN**

@@ -4,7 +4,7 @@ const API_CONFIG = {
   development: 'http://localhost:5000',
   
   // Para producción en Render (gratuito)
-  production: 'https://muebleria-jota-api.onrender.com'
+  production: 'https://muebleria-jota-odv6.onrender.com'
 }
 
 // Detectar si estamos en desarrollo o producción
